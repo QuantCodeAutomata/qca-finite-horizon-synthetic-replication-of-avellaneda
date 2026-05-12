@@ -1,0 +1,345 @@
+{
+  "inactive_trader_utility": {
+    "test": "inactive_trader_utility",
+    "analytical": -2.1798712969163445e-09,
+    "mc_estimate": -2.180657090696799e-09,
+    "relative_error": 0.00036047714448374035,
+    "passed": true,
+    "note": "MC estimate should be within 1% of analytical value"
+  },
+  "reservation_prices": {
+    "test": "reservation_prices",
+    "all_passed": 1.0,
+    "n_cases": 27.0,
+    "details": [
+      {
+        "gamma": 0.01,
+        "q": -3.0,
+        "t": 0.0,
+        "r_ask_expected": 100.14,
+        "r_ask_symbolic": 100.14,
+        "r_bid_expected": 100.1,
+        "r_bid_symbolic": 100.1,
+        "r_avg_expected": 100.12,
+        "r_avg_symbolic": 100.12,
+        "r_impl": 100.12,
+        "passed": 1.0
+      },
+      {
+        "gamma": 0.01,
+        "q": -3.0,
+        "t": 0.5,
+        "r_ask_expected": 100.07,
+        "r_ask_symbolic": 100.07,
+        "r_bid_expected": 100.05,
+        "r_bid_symbolic": 100.05,
+        "r_avg_expected": 100.06,
+        "r_avg_symbolic": 100.06,
+        "r_impl": 100.06,
+        "passed": 1.0
+      },
+      {
+        "gamma": 0.01,
+        "q": -3.0,
+        "t": 0.9,
+        "r_ask_expected": 100.014,
+        "r_ask_symbolic": 100.014,
+        "r_bid_expected": 100.01,
+        "r_bid_symbolic": 100.01,
+        "r_avg_expected": 100.012,
+        "r_avg_symbolic": 100.012,
+        "r_impl": 100.012,
+        "passed": 1.0
+      },
+      {
+        "gamma": 0.01,
+        "q": 0.0,
+        "t": 0.0,
+        "r_ask_expected": 100.02,
+        "r_ask_symbolic": 100.02,
+        "r_bid_expected": 99.98,
+        "r_bid_symbolic": 99.98,
+        "r_avg_expected": 100.0,
+        "r_avg_symbolic": 100.0,
+        "r_impl": 100.0,
+        "passed": 1.0
+      },
+      {
+        "gamma": 0.01,
+        "q": 0.0,
+        "t": 0.5,
+        "r_ask_expected": 100.01,
+        "r_ask_symbolic": 100.01,
+        "r_bid_expected": 99.99,
+        "r_bid_symbolic": 99.99,
+        "r_avg_expected": 100.0,
+        "r_avg_symbolic": 100.0,
+        "r_impl": 100.0,
+        "passed": 1.0
+      }
+    ]
+  },
+  "limiting_properties": {
+    "test": "limiting_properties",
+    "all_passed": 1.0,
+    "details": {
+      "q0_r_equals_s": {
+        "r": 100.0,
+        "s": 100.0,
+        "passed": 1.0
+      },
+      "t_near_T_r_near_s": {
+        "r": 99.9999999998,
+        "s": 100.0,
+        "q": 5.0,
+        "passed": 1.0
+      },
+      "pos_q_r_below_s": {
+        "r": 99.4,
+        "s": 100.0,
+        "q": 3.0,
+        "passed": 1.0
+      },
+      "neg_q_r_above_s": {
+        "r": 100.6,
+        "s": 100.0,
+        "q": -3.0,
+        "passed": 1.0
+      },
+      "linear_in_q": {
+        "diff_12": 0.20000000000000284,
+        "diff_23": 0.19999999999998863,
+        "passed": 1.0
+      }
+    }
+  },
+  "liquidity_adjustment": {
+    "test": "liquidity_adjustment",
+    "all_passed": 1.0,
+    "details": {
+      "positivity": {
+        "passed": 1.0
+      },
+      "limit_gamma_to_0": {
+        "c_small_gamma": 0.6666666751957707,
+        "limit_1_over_k": 0.6666666666666666,
+        "relative_error": 1.2793656134491016e-08,
+        "passed": 1.0
+      },
+      "published_spreads": {
+        "0.1": {
+          "computed": 1.2907704227514232,
+          "expected_approx": 1.29,
+          "passed": 1.0
+        },
+        "0.01": {
+          "computed": 1.328908543733702,
+          "expected_approx": 1.33,
+          "passed": 1.0
+        },
+        "0.5": {
+          "computed": 1.1507282898071234,
+          "expected_approx": 1.15,
+          "passed": 1.0
+        }
+      },
+      "exact_values": {
+        "0.01": {
+          "c": 0.664454271866851,
+          "spread": 1.328908543733702
+        },
+        "0.1": {
+          "c": 0.6453852113757116,
+          "spread": 1.2907704227514232
+        },
+        "0.5": {
+          "c": 0.5753641449035617,
+          "spread": 1.1507282898071234
+        }
+      },
+      "symbolic_c": "(-log(k) + log(gamma + k))/gamma"
+    }
+  },
+  "spread_inconsistency": {
+    "test": "spread_inconsistency",
+    "details": {
+      "0.01": {
+        "table_faithful_spread": 1.328908543733702,
+        "formula_faithful_spread_at_t0": 1.368908543733702,
+        "formula_faithful_spread_at_tT": 1.328908543733702,
+        "extra_finite_horizon_term_at_t0": 0.04,
+        "formula_equals_table_at_tT": 1.0,
+        "note": "Table spread 1.3289 = formula spread at t=T. At t=0, formula adds 0.0400 extra."
+      },
+      "0.1": {
+        "table_faithful_spread": 1.2907704227514232,
+        "formula_faithful_spread_at_t0": 1.6907704227514233,
+        "formula_faithful_spread_at_tT": 1.2907704227514232,
+        "extra_finite_horizon_term_at_t0": 0.4,
+        "formula_equals_table_at_tT": 1.0,
+        "note": "Table spread 1.2908 = formula spread at t=T. At t=0, formula adds 0.4000 extra."
+      },
+      "0.5": {
+        "table_faithful_spread": 1.1507282898071234,
+        "formula_faithful_spread_at_t0": 3.150728289807123,
+        "formula_faithful_spread_at_tT": 1.1507282898071234,
+        "extra_finite_horizon_term_at_t0": 2.0,
+        "formula_equals_table_at_tT": 1.0,
+        "note": "Table spread 1.1507 = formula spread at t=T. At t=0, formula adds 2.0000 extra."
+      }
+    }
+  },
+  "theta_difference_relations": {
+    "test": "theta_difference_relations",
+    "all_passed": 1.0,
+    "n_cases": 18.0,
+    "details": [
+      {
+        "gamma": 0.01,
+        "q": -2.0,
+        "t": 0.0,
+        "r_ask_theta": 100.1,
+        "r_ask_direct": 100.1,
+        "r_bid_theta": 100.06000000000002,
+        "r_bid_direct": 100.06,
+        "passed": 1.0
+      },
+      {
+        "gamma": 0.01,
+        "q": -2.0,
+        "t": 0.5,
+        "r_ask_theta": 100.04999999999998,
+        "r_ask_direct": 100.05,
+        "r_bid_theta": 100.02999999999999,
+        "r_bid_direct": 100.03,
+        "passed": 1.0
+      },
+      {
+        "gamma": 0.01,
+        "q": 0.0,
+        "t": 0.0,
+        "r_ask_theta": 100.02,
+        "r_ask_direct": 100.02,
+        "r_bid_theta": 99.98,
+        "r_bid_direct": 99.98,
+        "passed": 1.0
+      },
+      {
+        "gamma": 0.01,
+        "q": 0.0,
+        "t": 0.5,
+        "r_ask_theta": 100.01,
+        "r_ask_direct": 100.01,
+        "r_bid_theta": 99.99,
+        "r_bid_direct": 99.99,
+        "passed": 1.0
+      }
+    ]
+  },
+  "gamma_to_zero_convergence": {
+    "test": "gamma_to_zero_convergence",
+    "all_passed": 1.0,
+    "details": {
+      "inventory_adj_decreasing": {
+        "values": [
+          [
+            0.5,
+            5.0
+          ],
+          [
+            0.1,
+            1.0
+          ],
+          [
+            0.01,
+            0.1
+          ],
+          [
+            0.001,
+            0.01
+          ],
+          [
+            1e-05,
+            0.0001
+          ]
+        ],
+        "passed": 1.0
+      },
+      "c_limit": {
+        "c_near_zero": 0.6666666751957707,
+        "limit_1_over_k": 0.6666666666666666,
+        "passed": 1.0
+      },
+      "r_near_s_small_gamma": {
+        "r": 99.9999999,
+        "s": 100.0,
+        "passed": 1.0
+      }
+    }
+  },
+  "numerical_grid_validation": {
+    "test": "numerical_grid_validation",
+    "all_passed": 1.0,
+    "details": {
+      "r_linear_in_q": {
+        "expected_diff_per_unit_q": -0.2,
+        "actual_diffs": [
+          -0.20000000000000284,
+          -0.20000000000000284,
+          -0.19999999999998863,
+          -0.20000000000000284,
+          -0.20000000000000284,
+          -0.20000000000000284,
+          -0.20000000000000284,
+          -0.19999999999998863,
+          -0.20000000000000284,
+          -0.20000000000000284
+        ],
+        "passed": 1.0
+      },
+      "formula_spread_linear_in_tau": {
+        "expected_diff_per_unit_tau": 0.04000000000000001,
+        "actual_diffs": [
+          0.040000000000000036,
+          0.040000000000000036,
+          0.040000000000000036,
+          0.039999999999999813,
+          0.040000000000000036,
+          0.040000000000000036,
+          0.040000000000000036,
+          0.040000000000000036,
+          0.040000000000000036,
+          0.040000000000000036
+        ],
+        "passed": 1.0
+      },
+      "table_spread_constant_in_tau": {
+        "spread_values": [
+          1.2907704227514232,
+          1.2907704227514232,
+          1.2907704227514232,
+          1.2907704227514232,
+          1.2907704227514232,
+          1.2907704227514232,
+          1.2907704227514232,
+          1.2907704227514232,
+          1.2907704227514232,
+          1.2907704227514232,
+          1.2907704227514232
+        ],
+        "passed": 1.0
+      },
+      "c_positive": {
+        "c_values": {
+          "0.01": 0.664454271866851,
+          "0.1": 0.6453852113757116,
+          "0.5": 0.5753641449035617
+        },
+        "passed": 1.0
+      },
+      "formula_equals_table_at_tT": {
+        "passed": 1.0
+      }
+    }
+  }
+}

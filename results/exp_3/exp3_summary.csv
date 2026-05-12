@@ -1,0 +1,9 @@
+test,passed
+inactive_trader_utility,True
+reservation_prices,True
+limiting_properties,True
+liquidity_adjustment,True
+spread_inconsistency,
+theta_difference_relations,True
+gamma_to_zero_convergence,True
+numerical_grid_validation,True

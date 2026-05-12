@@ -1,0 +1,37 @@
+{
+  "experiment": "exp_2",
+  "branch": "formula_faithful",
+  "seed": 42,
+  "n_paths": 1000,
+  "n_steps": 200,
+  "gammas": [
+    0.1,
+    0.01,
+    0.5
+  ],
+  "spread_summary": {
+    "0.1": {
+      "initial_spread_t0": 1.6907704227514233,
+      "terminal_spread_tT": 1.2907704227514232,
+      "average_spread": 1.4907704227514231
+    },
+    "0.01": {
+      "initial_spread_t0": 1.368908543733702,
+      "terminal_spread_tT": 1.328908543733702,
+      "average_spread": 1.348908543733702
+    },
+    "0.5": {
+      "initial_spread_t0": 3.150728289807123,
+      "terminal_spread_tT": 1.1507282898071234,
+      "average_spread": 2.150728289807123
+    }
+  },
+  "parameters": {
+    "S0": 100.0,
+    "T": 1.0,
+    "sigma": 2.0,
+    "dt": 0.005,
+    "A": 140.0,
+    "k": 1.5
+  }
+}
